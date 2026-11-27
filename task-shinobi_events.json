@@ -7,10 +7,6 @@
     "Description": "Duration of the event in seconds. Zero for point events. On a Repetition row, the length of its .mp4 replay: its frame count divided by the frame rate; n/a when the .mp4 is missing.",
     "Units": "s"
   },
-  "logged_duration": {
-    "Description": "Duration of the repetition logged by the task, from the plain events.tsv. Set on the Repetition row only, including when the .mp4 is missing.",
-    "Units": "s"
-  },
   "onset_in_video": {
     "Description": "Onset of the event in its repetition's replay video (game_replays/*_recording.mp4, the repetition's stim_file), in seconds from the video's first frame: frame_start divided by the frame rate. n/a for a repetition without a replay.",
     "Units": "s"
