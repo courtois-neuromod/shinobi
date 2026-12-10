@@ -58,13 +58,11 @@
       "C": "Action/Jump",
       "DOWN": "Action/Down",
       "LEFT": "Action/Left",
-      "MODE": "Action/Select",
       "RIGHT": "Action/Right",
-      "START": "Action/Start",
       "UP": "Action/Up"
     }
   },
   "stim_file": {
-    "Description": "Path to the .mp4 replay of the repetition. Set on the Repetition row only; every other event falls inside exactly one of those windows. Per-repetition metadata (phase, IndexInRun, IndexGlobal, IndexLevel, Outcome) live in the matching game_replays/*_summary.json. 'Missing File' marks a repetition whose .bk2 (used to construct the .mp4) was lost; its row is kept, with no events inside it."
+    "Description": "Path to the .mp4 replay of the repetition. Set on the Repetition row only; every other event falls inside exactly one of those windows. 'Missing File' marks a repetition whose .bk2 (used to construct the .mp4) was lost; its row is kept, with no events inside it."
   }
 }
