@@ -68,17 +68,17 @@ Common to the CNeuroMod videogame datasets:
 | `Subject`, `Session`, `Run` | BIDS labels, e.g. `sub-01`, `ses-002`, `run-01`. |
 | `Level` | The `level-` entity of the `.bk2`. |
 | `Bk2File` | The `.bk2`, relative to the dataset root. |
-| `IndexInRun` | Position among the run's repetitions that have a `.bk2`, from 0. |
-| `IndexGlobal`, `IndexLevel` | Position among the subject's repetitions, overall and at this level, in the order they were played, from 0. |
+| `IndexInRun` | Position among the run's repetitions, from 0. A repetition without a `.bk2` is counted, so numbers can be skipped. |
+| `IndexGlobal`, `IndexLevel` | Position among the subject's repetitions, overall and at this level, in the order they were played, from 0. Repetitions without a `.bk2` and those of removed runs (`code/removed_repetitions.tsv`) are counted. |
 | `Phase` | The protocol phase: null: the protocol has no phases. |
-| `Outcome` | How the repetition ended: `cleared`, `failed/killed`, `failed/fall`, `failed/timeout`, `incomplete/warp`, `incomplete/interrupted`. |
+| `Outcome` | How the repetition ended: `cleared`, `failed` (the life was lost) or `interrupted` (the recording stops in the middle of play; never in this dataset, and the rule has no test for it: such a recording would read `cleared`). The cause of a failure is the `PlayerDied/*` event. |
 | `Duration`, `FrameCount` | Length of the replay, in seconds and in frames. |
 
 Specific to Shinobi III: Return of the Ninja Master (Genesis):
 
 | Field | Meaning |
 |---|---|
-| `ScoreGained` | `score` at the last frame minus the first. |
-| `HealthLost` | Frames on which `health` drops by 1. |
-| `ShurikensThrown` | Frames on which `shurikens` drops by 1. |
-| `EnemiesDefeated` | `EnemyDefeated` events: score increments of 200, 300, 400 or 500 points. |
+| `ScoreGained` | Points earned during play: the rises of `instantScore` on the frames of `Screen/Gameplay`. The bonus added on the ROUND CLEAR screen of level 1 is not counted. |
+| `HealthLost` | Health points lost to hits: the drops of `health` during play and the last hit of a `PlayerDied/Enemy`. The bar emptied by a fall is not counted. A hit costs 1 to 3 points. |
+| `ShurikensThrown` | Shurikens spent during play: the drops of `shurikens` on the frames of `Screen/Gameplay` (8 for a spread), and 1 for a rise of 4, which is a pick-up of 5 and a throw on the same frame. |
+| `EnemiesDefeated` | `EnemyDefeated` rows. |

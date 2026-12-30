@@ -26,9 +26,15 @@ GAME = Game(
     form_var=None,
     state_timers=(),
     coin_var=None,
+    # A life awarded by the bonus tally of a finished level is not a LifeGained: the
+    # game's own check counts the rises of `lives` during play.
+    lives_var=None,
+    # The player keeps control between the last hit on a boss and the closing fade.
+    completion_lead=(generator.BOSS_TO_FADE_FRAMES + generator.BOSS_DEATH_FRAMES
+                     + max(generator.BOSS_LAST_HIT_FRAMES.values())),
     check_repetition=validation.check_repetition,
-    # Completion is read from the end-of-level fade, which a recording can stop short of,
-    # so a miss is only a warning.
+    # A level is completed when the recording ends on the end-of-level fade. Every cleared
+    # repetition of the dataset does; a recording that stopped short of it would be a warning.
     completion_miss=("warning", "recording stopped before the end-of-level fade"),
     reference=docs.REFERENCE,
     not_emitted=docs.NOT_EMITTED,

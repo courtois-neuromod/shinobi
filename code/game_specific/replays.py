@@ -6,7 +6,7 @@ The counting functions are those of the former ``code/replays/generate_replays.p
 
 from __future__ import annotations
 
-import numpy as np
+from .generator import play_frames, shuriken_change
 
 
 def fix_position_resets(X_player):
@@ -59,18 +59,28 @@ def process_variables(repvars: dict) -> dict:
     return repvars
 
 
-def _unit_decreases(series) -> int:
-    """Frames on which a counter drops by exactly 1."""
-    diff = np.diff(series, n=1)
-    return int(np.sum(diff == -1))
-
-
 def summary(repvars: dict, events) -> dict:
-    """The game's fields of a repetition's ``_summary.json``."""
+    """The game's fields of a repetition's ``_summary.json``.
+
+    The three counters are read on the frames of play (``Screen/Gameplay``): the game also
+    moves them on the frame a life is lost and during the bonus tally of a finished level.
+    """
+    play = play_frames(repvars)
+    health, shurikens, score = repvars["health"], repvars["shurikens"], repvars["instantScore"]
+    enemy_deaths = {int(f) for f in events.loc[events["trial_type"] == "PlayerDied/Enemy",
+                                                "frame_start"]} if len(events) else set()
+    lost = thrown = gained = 0
+    for frame in range(1, len(health)):
+        # The last hit of a death by an enemy is on the first frame of the death sequence.
+        if play[frame] or frame in enemy_deaths:
+            lost += max(health[frame - 1] - health[frame], 0)
+        if play[frame]:
+            thrown += shuriken_change(shurikens[frame] - shurikens[frame - 1])[1]
+            gained += max(score[frame] - score[frame - 1], 0)
     return {
-        "ScoreGained": repvars["score"][-1] - repvars["score"][0],
-        "HealthLost": _unit_decreases(repvars["health"]),
-        "ShurikensThrown": _unit_decreases(repvars["shurikens"]),
+        "ScoreGained": gained,
+        "HealthLost": lost,
+        "ShurikensThrown": thrown,
         "EnemiesDefeated": int((events["trial_type"] == "EnemyDefeated").sum())
         if len(events) else 0,
     }

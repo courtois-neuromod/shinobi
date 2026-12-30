@@ -9,10 +9,6 @@ import os.path as op
 #: have zero rows are reported as "never occurred". Keep this honest: "not implemented"
 #: means the pipeline has no detector for it.
 NOT_EMITTED = {
-    "PlayerState/HitRecovery": "requires the `hit_timer` variable, present only in "
-                               "sidecars replayed with the current `data.json`",
-    "WeaponPowerupExpired/{powerup_type}": "not implemented (no RAM signal for the "
-                                           "weapon upgrade)",
     "Action/Start": "never pressed",
     "Action/Select": "never pressed",
 }
